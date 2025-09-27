@@ -1,7 +1,7 @@
 #![doc = include_str!("../README.md")]
 #![no_std]
 
-use core::{iter::FusedIterator, ops::Add};
+use core::{iter::{self, FusedIterator}, ops::Add};
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Default, Hash)]
 pub struct EnumerateBase<I, N> {
@@ -93,6 +93,7 @@ where EnumerateBase<Self, N>: Iterator,
     ///     (5, 'd'),
     /// ]);
     /// ```
+    #[inline]
     fn enumerate_base(self, base: N) -> EnumerateBase<Self, N> {
         EnumerateBase { iter: self, base }
     }
@@ -101,3 +102,33 @@ where EnumerateBase<Self, N>: Iterator,
 impl<T, N> IteratorEnumerateBaseExt<N> for T
 where EnumerateBase<T, N>: Iterator
 {}
+
+/// Extend methods for all [`iter::Enumerate`]
+pub trait EnumerateBaseExt: Sized {
+    /// Plus the count of [`Iterator::enumerate`] by `base`
+    ///
+    /// Similar to `self.map(|(n, elem)| (n + base, elem))`
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// use crate::enumerate_base::EnumerateBaseExt as _;
+    /// let arr = ['a', 'b', 'c', 'd'];
+    /// let iter = arr.into_iter().enumerate().base(2);
+    ///
+    /// assert_eq!(iter.collect::<Vec<_>>(), vec![
+    ///     (2, 'a'),
+    ///     (3, 'b'),
+    ///     (4, 'c'),
+    ///     (5, 'd'),
+    /// ]);
+    /// ```
+    fn base(self, base: usize) -> EnumerateBase<Self, usize>;
+}
+
+impl<I: Iterator> EnumerateBaseExt for iter::Enumerate<I> {
+    #[inline]
+    fn base(self, base: usize) -> EnumerateBase<Self, usize> {
+        self.enumerate_base(base)
+    }
+}

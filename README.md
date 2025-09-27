@@ -3,9 +3,9 @@ Plus the count of [`Iterator::enumerate`] by `base`
 # Example
 
 ```rust
-use crate::enumerate_base::IteratorEnumerateBaseExt as _;
+use crate::enumerate_base::EnumerateBaseExt as _;
 let arr = ['a', 'b', 'c', 'd'];
-let iter = arr.into_iter().enumerate().enumerate_base(2);
+let iter = arr.into_iter().enumerate().base(2);
 
 assert_eq!(iter.collect::<Vec<_>>(), vec![
     (2, 'a'),
