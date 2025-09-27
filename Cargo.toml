@@ -1,0 +1,15 @@
+[package]
+name = "enumerate-base"
+version = "0.1.0"
+edition = "2024"
+
+authors = ["A4-Tacks <wdsjxhno1001@163.com>"]
+keywords = ["iterator", "enumerate", "plus", "add", "base"]
+categories = ["no-std", "no-std::no-alloc"]
+description = "Plus the count of Iterator::enumerate by base"
+
+license = "MIT"
+repository = "https://github.com/A4-Tacks/enumerate-base-rs"
+readme = "README.md"
+
+[dependencies]
