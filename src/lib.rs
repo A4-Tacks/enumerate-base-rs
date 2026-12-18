@@ -104,7 +104,7 @@ where EnumerateBase<T, N>: Iterator
 {}
 
 /// Extend methods for all [`iter::Enumerate`]
-pub trait EnumerateBaseExt: Sized {
+pub trait EnumerateBaseExt<N = usize>: Sized {
     /// Plus the count of [`Iterator::enumerate`] by `base`
     ///
     /// Similar to `self.map(|(n, elem)| (n + base, elem))`
@@ -123,7 +123,7 @@ pub trait EnumerateBaseExt: Sized {
     ///     (5, 'd'),
     /// ]);
     /// ```
-    fn base(self, base: usize) -> EnumerateBase<Self, usize>;
+    fn base(self, base: N) -> EnumerateBase<Self, N>;
 }
 
 impl<I: Iterator> EnumerateBaseExt for iter::Enumerate<I> {
