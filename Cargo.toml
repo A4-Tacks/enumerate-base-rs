@@ -1,7 +1,8 @@
 [package]
 name = "enumerate-base"
-version = "0.1.2"
-edition = "2024"
+version = "0.1.3"
+edition = "2021"
+rust-version = "1.64"
 
 authors = ["A4-Tacks <wdsjxhno1001@163.com>"]
 keywords = ["iterator", "enumerate", "plus", "add", "base"]
